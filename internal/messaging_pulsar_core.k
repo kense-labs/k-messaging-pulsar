@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_pulsar_core;
 import std;
 
 // Validate "persistent://tenant/ns/topic"

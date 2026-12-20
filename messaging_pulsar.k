@@ -1,6 +1,6 @@
 namespace messaging_pulsar;
 import std;
-import .internal.core;
+import .internal.messaging_pulsar_core;
 
 // Sub mode: 0=Exclusive, 1=Shared, 2=Failover, 3=Key_Shared
 struct ConsumeDecision {
@@ -24,7 +24,7 @@ fn consume(
     active_consumers: i64,
     receiver_queue:   i64,
 ) -> ConsumeDecision {
-    if !core::valid_pulsar_topic(topic_uri) {
+    if !messaging_pulsar_core::valid_pulsar_topic(topic_uri) {
         return ConsumeDecision { ok: false, rc: 1, .. };
     }
     if sub_mode < 0 || sub_mode > 3 || active_consumers < 0 || receiver_queue < 1 {
