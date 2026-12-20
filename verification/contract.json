@@ -1,0 +1,8 @@
+{
+  "scope": "Apache Pulsar 订阅消费校验：验证 persistent://tenant/ns/topic 格式、Exclusive 独占模式单消费者约束与接收队列配额。",
+  "domain": "主题 URI 格式、订阅模式（Exclusive/Shared/Failover/Key_Shared）、在线消费者数与接收队列容量组合。",
+  "mutant": [
+    "sub_mode == 0 && active_consumers >= 1",
+    "sub_mode == 0 && active_consumers > 1"
+  ]
+}
