@@ -21,5 +21,12 @@ fn main() {
     // 03: Key_Shared mode
     let r4 = messaging_pulsar::consume("persistent://t1/ns1/orders", 3, 3, 64);
     assert(r4.ok && r4.is_active_reader);
+    // diagnostic coverage
+    assert(messaging_pulsar::pulsar_diagnostic(0) == "ok");
+    assert(messaging_pulsar::pulsar_diagnostic(1) == "invalid_pulsar_topic_uri");
+    assert(messaging_pulsar::pulsar_diagnostic(2) == "invalid_subscription_mode_or_queue");
+    assert(messaging_pulsar::pulsar_diagnostic(3) == "consumer_busy_exclusive_subscription");
+    assert(messaging_pulsar::pulsar_diagnostic(99) == "unknown_pulsar_error");
+    assert(messaging_pulsar::pulsar_diagnostic(-1) == "unknown_pulsar_error");
     print("E2E OK");
 }
