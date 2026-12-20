@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `cce7f561dd5362243465dcc4f8dee046ca3855d9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3b688cf1bfb4445907232a17b8cc901c4f0209a1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Apache Pulsar 订阅消费校验：验证 persistent://tenant/ns/topic 格式、Exclusive 独占模式单消费者约束与接收队列配额。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 10 个，为假的有 14 个。
 - 输入边界为主题 URI 格式、订阅模式（Exclusive/Shared/Failover/Key_Shared）、在线消费者数与接收队列容量组合。
