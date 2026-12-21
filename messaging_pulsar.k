@@ -10,7 +10,7 @@ struct ConsumeDecision {
     queue_permits:    i64  = 0,
 }
 
-fn pulsar_diagnostic(rc: i64) -> const u8[:] {
+inline fn pulsar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_pulsar_topic_uri"; }
     if rc == 2 { return "invalid_subscription_mode_or_queue"; }
@@ -18,7 +18,7 @@ fn pulsar_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_pulsar_error";
 }
 
-fn consume(
+inline fn consume(
     topic_uri:        const u8[:],
     sub_mode:         i64,
     active_consumers: i64,
